@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrailID — Tu bici. Tu historial. Tu rendimiento.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --amber: #BA7517;
+      --amber-light: #FAC775;
+      --amber-dark: #854F0B;
+      --amber-bg: #FAEEDA;
+      --text: #1a1a1a;
+      --text-muted: #6b6b6b;
+      --bg: #f5f4f0;
+      --bg-card: #ffffff;
+      --border: rgba(0,0,0,0.1);
+      --success: #0F6E56;
+      --danger: #A32D2D;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+    /* NAV */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2rem; background: var(--bg-card); border-bottom: 0.5px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 3px; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--amber); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .btn { padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; transition: background 0.2s; }
+    .btn-primary { background: var(--amber); color: #fff; }
+    .btn-primary:hover { background: var(--amber-dark); }
+    .btn-secondary { background: transparent; color: var(--text); border: 0.5px solid var(--border); }
+    /* HERO */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding: 4rem 2rem 3rem; max-width: 1200px; margin: 0 auto; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--amber-bg); color: #633806; font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 8px; margin-bottom: 1.2rem; letter-spacing: 0.5px; }
+    .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.95; letter-spacing: 2px; color: var(--text); margin-bottom: 1.2rem; }
+    .hero-title span { color: var(--amber); }
+    .hero-sub { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 2rem; max-width: 420px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    /* HERO VISUAL */
+    .hero-visual { background: #f0ede6; border-radius: 16px; border: 0.5px solid var(--border); padding: 1.5rem; display: flex; flex-direction: column; gap: 12px; }
+    .rider-card, .bike-card { background: var(--bg-card); border-radius: 12px; border: 0.5px solid var(--border); padding: 1rem; }
+    .rider-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--amber-light); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #633806; flex-shrink: 0; }
+    .rider-info h4 { font-size: 14px; font-weight: 500; }
+    .rider-info p { font-size: 12px; color: var(--text-muted); }
+    .badge { font-size: 10px; padding: 2px 8px; border-radius: 8px; font-weight: 500; margin-left: auto; }
+    .badge-enduro { background: var(--amber-bg); color: #633806; }
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .stat { background: #f5f4f0; border-radius: 8px; padding: 8px; text-align: center; }
+    .stat-val { font-size: 16px; font-weight: 500; }
+    .stat-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+    .bike-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .bike-header h4 { font-size: 13px; font-weight: 500; }
+    .badge-ok { background: #EAF3DE; color: #27500A; font-size: 10px; padding: 2px 8px; border-radius: 8px; }
+    .bike-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 0.5px solid var(--border); font-size: 12px; }
+    .bike-row:last-child { border-bottom: none; }
+    .bike-row span:first-child { color: var(--text-muted); }
+    .bike-row .alert { color: var(--amber); font-weight: 500; }
+    /* DIVIDER */
+    .divider { height: 0.5px; background: var(--border); margin: 0 2rem; }
+    /* FEATURES */
+    .features { padding: 3rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-label { font-size: 11px; letter-spacing: 2px; color: var(--amber); font-weight: 500; margin-bottom: 0.8rem; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .section-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 500px; line-height: 1.7; }
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .feat { background: #f0ede6; border-radius: 16px; border: 0.5px solid var(--border); padding: 1.5rem; }
+    .feat.highlight { border-color: var(--amber); border-width: 1.5px; }
+    .feat-tag { display: inline-block; font-size: 10px; color: var(--amber); background: var(--amber-bg); padding: 2px 8px; border-radius: 8px; margin-bottom: 8px; }
+    .feat-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--amber-bg); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+    .feat-icon svg { width: 18px; height: 18px; stroke: var(--amber); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .feat h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .feat p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    /* CTA */
+    .cta { background: var(--text); color: #fff; padding: 3rem 2rem; text-align: center; }
+    .cta h2 { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 1px; margin-bottom: 0.8rem; }
+    .cta h2 span { color: var(--amber-light); }
+    .cta p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; }
+    .btn-cta { background: var(--amber); color: #fff; padding: 12px 32px; border-radius: 8px; font-size: 14px; font-weight: 500; border: none; cursor: pointer; }
+    .btn-cta:hover { background: var(--amber-dark); }
+    /* FOOTER */
+    footer { padding: 1.5rem 2rem; border-top: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--bg-card); }
+    footer p { font-size: 12px; color: var(--text-muted); }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 3px; color: var(--text-muted); }
+    .footer-logo span { color: var(--amber); }
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 2rem 1rem; }
+      .hero-title { font-size: 52px; }
+      .hero-visual { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">TRAIL<span>ID</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#">Características</a></li>
+    <li><a href="#">Para talleres</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <a href="pages/taller.html"><button class="btn btn-primary">Registrar taller</button></a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Plataforma para talleres MTB · Chile
+    </div>
+    <h1 class="hero-title">Tu bici.<br>Tu historial.<br>Tu <span>rendimiento.</span></h1>
+    <p class="hero-sub">TrailID conecta riders y talleres — historial completo de cada bici, seguimiento de suspensiones y datos de rendimiento en un solo lugar.</p>
+    <div class="hero-actions">
+      <a href="pages/taller.html"><button class="btn btn-primary">Ver panel del taller</button></a>
+      <a href="pages/rider.html"><button class="btn btn-secondary">Ver perfil del rider</button></a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="rider-card">
+      <div class="rider-header">
+        <div class="avatar">RG</div>
+        <div class="rider-info">
+          <h4>Rodrigo García</h4>
+          <p>Talca · 12 años de experiencia</p>
+        </div>
+        <span class="badge badge-enduro">Enduro</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-val">157</div><div class="stat-lbl">FC prom.</div></div>
+        <div class="stat"><div class="stat-val">23.4</div><div class="stat-lbl">km hoy</div></div>
+        <div class="stat"><div class="stat-val">1390</div><div class="stat-lbl">kcal</div></div>
+      </div>
+    </div>
+    <div class="bike-card">
+      <div class="bike-header">
+        <h4>Specialized Enduro 2022</h4>
+        <span class="badge-ok">Al día</span>
+      </div>
+      <div class="bike-row"><span>Horquilla</span><span>Fox 36 Factory</span></div>
+      <div class="bike-row"><span>Presión aire</span><span>72 psi · 3 tokens</span></div>
+      <div class="bike-row"><span>Amortiguador</span><span>Fox Float X2</span></div>
+      <div class="bike-row"><span>Próx. servicio</span><span class="alert">En 8 días</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="features">
+  <div class="section-label">CARACTERÍSTICAS</div>
+  <h2 class="section-title">Todo lo que un taller necesita</h2>
+  <p class="section-sub">Desde la ficha del rider hasta el historial de cada componente — TrailID digitaliza la experiencia del taller y fideliza a cada cliente.</p>
+  <div class="features-grid">
+    <div class="feat highlight">
+      <div class="feat-tag">Popular</div>
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <h3>Ficha del rider</h3>
+      <p>Perfil completo con peso, nivel, estilo de manejo, historial de salidas y datos cardíacos de cada sesión.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+      <h3>Historial de suspensiones</h3>
+      <p>Registra cada ajuste — presión, rebound, tokens y clicks — con fecha y condición del terreno.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+      <h3>Control de mantenimiento</h3>
+      <p>Alertas automáticas de servicio por kilómetros o tiempo. El taller avisa antes de que el cliente pregunte.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3>Rendimiento con datos reales</h3>
+      <p>Integración con datos del reloj — zonas cardíacas, calorías, distancia — para recomendaciones personalizadas.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Hecho en Talca,<br>para <span>riders de verdad.</span></h2>
+  <p>Bici o moto — tu historial siempre contigo.</p>
+  <button class="btn-cta">Registrar mi taller</button>
+</div>
+
+<footer>
+  <div class="footer-logo">TRAIL<span>ID</span></div>
+  <p>Hecho en Talca, Chile · Para riders, por riders</p>
+  <p>v0.1 — prototipo 2026</p>
+</footer>
+
+</body>
+</html>
